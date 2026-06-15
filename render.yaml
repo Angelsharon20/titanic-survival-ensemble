@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: titanic-survival-predictor
+    runtime: python
+    region: oregon
+    plan: free
+
+    buildCommand: pip install --upgrade pip && pip install -r requirements_app.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.0"
+      - key: STREAMLIT_BROWSER_GATHER_USAGE_STATS
+        value: "false"
+      - key: STREAMLIT_THEME_BASE
+        value: "dark"
+      - key: STREAMLIT_THEME_BACKGROUND_COLOR
+        value: "#0d1117"
+      - key: STREAMLIT_THEME_SECONDARY_BACKGROUND_COLOR
+        value: "#161b22"
+      - key: STREAMLIT_THEME_TEXT_COLOR
+        value: "#e6edf3"
+      - key: STREAMLIT_THEME_PRIMARY_COLOR
+        value: "#58a6ff"
